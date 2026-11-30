@@ -27,6 +27,11 @@ jobs:
         run: npm install
       - name: Add Android platform
         run: npx cap add android
+      - name: Prepare web assets
+        run: |
+          mkdir -p www/data
+          cp index.html style.css app.js www/
+          cp data/hangar-checklists.js www/data/
       - name: Sync web app
         run: npx cap sync android
       - name: Build debug APK
